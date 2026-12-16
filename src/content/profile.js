@@ -250,6 +250,8 @@ export const certificates = [
     issuer: "Coursera · SkillsBooster Academy",
     year: "2026",
     image: `${new URL(SITE_URL).pathname}certificates/coursera-google-antigravity.webp`,
+    // Where the card links: the issuer's verification page when there is one, else the image.
+    url: "https://coursera.org/verify/3LWTF1QUX2FY",
   },
   {
     id: "internship-pakistan",
