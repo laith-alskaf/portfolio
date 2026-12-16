@@ -26,7 +26,7 @@ Content rule: **only facts that exist.** No invented metrics. Where a number app
 
 - Bilingual **Arabic / English** with automatic RTL, written with CSS logical properties
 - **Reading modes** (Everyone / Engineers), remembered between visits
-- **16 case files**, filterable, each with its own page and screenshots
+- **17 case files**, filterable, each with its own page and screenshots
 - A **"Open it yourself"** strip linking to every project that has a public page
 - A **contact composer**: pick why you're writing and a polite first message is drafted; send it by WhatsApp or email, edit it first if you like
 - Hash routing (`#/p/musafer`), so shared links and refreshes never 404 on GitHub Pages

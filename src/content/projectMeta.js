@@ -1,9 +1,76 @@
 // Facts only: links, images, stack and feature inventory carried over from the original data.
 // Narrative text (EN/AR) lives in projectText.js.
+import { SITE_URL } from "./site.js";
+
+// Images that live in this repo (public/projects/<id>/), served under the site's base path.
+const ASSETS = `${new URL(SITE_URL).pathname}projects/dentis-suite/`;
+
 export const projectMeta = [
   {
-    "id": "musafer",
+    "id": "dentis-suite",
     "order": 1,
+    "kind": "systems",
+    "start": "2026-11",
+    "end": "2026-12",
+    "team": 1,
+    "stack": [
+      "Tauri v2 (Rust)",
+      "React 19",
+      "TypeScript",
+      "Zustand",
+      "Vite",
+      "SQLite (rusqlite, WAL)",
+      "AES-256-GCM + Windows DPAPI",
+      "Ed25519 licensing",
+      "axum + SSE (LAN)",
+      "X25519 pairing",
+      "Three.js",
+      "Vercel Functions",
+      "Neon Postgres",
+      "Vercel Blob",
+      "Server-side rendering + JSON-LD",
+      "GitHub Actions (NSIS installers)"
+    ],
+    "features": [
+      "Offline-first Windows desktop app (Tauri v2 + React 19), no internet needed to run the clinic",
+      "Local SQLite vault with versioned migrations, encrypted at rest (AES-256-GCM, key sealed with Windows DPAPI)",
+      "Interactive dental chart: permanent, mixed and primary dentition, 16 conditions on 5 tooth surfaces, procedural 3D tooth (Three.js)",
+      "Tooth condition updates automatically and atomically when a treatment is completed",
+      "PACS-style radiology viewer: A/B compare, zoom, contrast, calibrated ruler and angle measurements",
+      "Optional orthodontics module: cephalometric analysis (21 measurements), appliances, adjustment visits, retention, instalment contracts",
+      "Dual-currency accounting (USD / SYP) kept in separate integer ledgers, daily cash close, expenses, reversing-entry refunds",
+      "Multi-PC clinic network over LAN: X25519 pairing, signed requests, mandatory AEAD payload encryption, delta sync",
+      "PIN-based role desks (doctor, reception, assistant, accountant) enforced in the UI and on the LAN server",
+      "Encrypted daily backups with GFS rotation (7 daily, 4 weekly, 3 monthly) to disk or USB",
+      "Indexed, field-encrypted audit log with automatic pruning",
+      "One-click WhatsApp reminders and receipts, clinical analytics radar, full export to a 12-sheet Excel workbook",
+      "Ed25519-signed perpetual licences with 2-of-3 hardware binding, device-transfer certificates and a local licence studio",
+      "Signed update manifest (Ed25519) checked silently by the app",
+      "Optional cloud add-on: verified clinic website (/dr), before/after cases gallery (/cases), in-app marketing studio",
+      "Server-rendered public pages with structured data, Markdown twins and nightly IndexNow for search and AI engines",
+      "Cloud admin console with rate-limited sign-in, session revocation, audit log and maintenance mode",
+      "Arabic-first RTL interface",
+      "CI on every push and pull request to main: type checks, JS/TS, Python and Rust test suites, SEO gate, Windows NSIS installer builds with SHA-256 checksums"
+    ],
+    "cover": `${ASSETS}cockpit.webp`,
+    "gallery": [
+      `${ASSETS}cockpit.webp`,
+      `${ASSETS}dental-chart.webp`,
+      `${ASSETS}orthodontics.webp`,
+      `${ASSETS}finance.webp`,
+      `${ASSETS}appointments.webp`,
+      `${ASSETS}analytics.webp`,
+      `${ASSETS}marketing-studio.webp`,
+      `${ASSETS}brand.webp`
+    ],
+    "links": {
+      "live": "https://dentis-suite.vercel.app/",
+      "demo": "https://www.youtube.com/watch?v=DpbVCGl2lvc"
+    }
+  },
+  {
+    "id": "musafer",
+    "order": 2,
     "kind": "apps",
     "start": "",
     "end": "2026-06",
@@ -48,7 +115,7 @@ export const projectMeta = [
   },
   {
     "id": "masar",
-    "order": 2,
+    "order": 3,
     "kind": "systems",
     "start": "",
     "end": "2026-06",
@@ -102,7 +169,7 @@ export const projectMeta = [
   },
   {
     "id": "neighborhood-guide",
-    "order": 3,
+    "order": 4,
     "kind": "apps",
     "start": "2026-04",
     "end": "Present",
@@ -155,7 +222,7 @@ export const projectMeta = [
   },
   {
     "id": "reviewiq",
-    "order": 4,
+    "order": 5,
     "kind": "ai",
     "start": "2025-6",
     "end": "2025-8",
@@ -222,7 +289,7 @@ export const projectMeta = [
   },
   {
     "id": "radar-almasrouf",
-    "order": 5,
+    "order": 6,
     "kind": "apps",
     "start": "2025-03",
     "end": "2025-04",
@@ -272,7 +339,7 @@ export const projectMeta = [
   },
   {
     "id": "atmta-website",
-    "order": 6,
+    "order": 7,
     "kind": "web",
     "start": "2025-11",
     "end": "2026-06",
@@ -309,7 +376,7 @@ export const projectMeta = [
   },
   {
     "id": "training-center-bot",
-    "order": 7,
+    "order": 8,
     "kind": "backend",
     "start": "2024-10",
     "end": "2024-12",
@@ -347,7 +414,7 @@ export const projectMeta = [
   },
   {
     "id": "purchase-management",
-    "order": 8,
+    "order": 9,
     "kind": "systems",
     "start": "2025-04",
     "end": "2025-06",
@@ -400,7 +467,7 @@ export const projectMeta = [
   },
   {
     "id": "team-management",
-    "order": 9,
+    "order": 10,
     "kind": "systems",
     "start": "2023-11",
     "end": "2024-3",
@@ -441,7 +508,7 @@ export const projectMeta = [
   },
   {
     "id": "idbook",
-    "order": 10,
+    "order": 11,
     "kind": "apps",
     "start": "2023-11",
     "end": "2024-10",
@@ -480,7 +547,7 @@ export const projectMeta = [
   },
   {
     "id": "idbook-agent",
-    "order": 11,
+    "order": 12,
     "kind": "apps",
     "start": "2023-11",
     "end": "2024-10",
@@ -511,7 +578,7 @@ export const projectMeta = [
   },
   {
     "id": "car-service",
-    "order": 12,
+    "order": 13,
     "kind": "apps",
     "start": "2023-09",
     "end": "2024-01",
@@ -568,7 +635,7 @@ export const projectMeta = [
   },
   {
     "id": "food-ordering",
-    "order": 13,
+    "order": 14,
     "kind": "apps",
     "start": "2023-09",
     "end": "2024-1",
@@ -600,7 +667,7 @@ export const projectMeta = [
   },
   {
     "id": "darrebni-national",
-    "order": 14,
+    "order": 15,
     "kind": "apps",
     "start": "2023-09",
     "end": "2023-10",
@@ -645,7 +712,7 @@ export const projectMeta = [
   },
   {
     "id": "betterme",
-    "order": 15,
+    "order": 16,
     "kind": "ai",
     "start": "2023-12",
     "end": "2024-03",
@@ -676,7 +743,7 @@ export const projectMeta = [
   },
   {
     "id": "ecommerce-api",
-    "order": 16,
+    "order": 17,
     "kind": "backend",
     "start": "2024",
     "end": "2024",

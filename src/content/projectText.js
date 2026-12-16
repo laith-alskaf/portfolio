@@ -11,6 +11,51 @@
 //   notes          — engineer view: real decisions and hard parts
 
 export const projectText = {
+  "dentis-suite": {
+    en: {
+      name: "Dentis Suite",
+      tagline: "Runs a whole dental clinic on its own computers, even with no internet.",
+      who: "Dental clinics: the doctor and the team around them — reception, assistant and accountant.",
+      problem:
+        "Many clinics still keep patients, appointments and payments in notebooks or scattered files. Internet is unreliable, prices move between dollars and Syrian pounds, and patient records are private and must never leave the clinic without the doctor's say.",
+      built:
+        "A Windows program that holds the whole clinic: patient files with an interactive tooth chart and X-rays, appointments, treatment plans, an optional orthodontics section, and accounts in dollars and pounds kept apart. Several computers in the clinic work together over the clinic's own network, each person seeing only what their job needs. Data is encrypted on the computer and backed up automatically. On top of that there is an optional online part: a website for each clinic, a before/after cases gallery and a studio for social media posts. There is also a public website with videos, a download guide and an assistant that answers questions.",
+      result:
+        "Version 1.0 is out: a Windows installer with a 14-day free trial and a one-time licence, no monthly fee. Its public website, YouTube channel and Facebook page are live.",
+      role: "Founder and engineer: product, architecture, the desktop app, the cloud backend and the website.",
+      notes: [
+        "Offline-first by design: Tauri v2 (Rust) instead of Electron so it stays light on clinic PCs; all clinic data lives in a local SQLite vault (rusqlite, WAL) behind a provider interface, so the screens don't know whether data comes from the local disk or the LAN host.",
+        "Encryption at rest with AES-256-GCM and a random key sealed by Windows DPAPI, independent of the licence. Images and PDFs move to a content-addressed blob store and load lazily through an 80 MiB LRU cache, while backups (.dbkp, GFS rotation 7/4/3) stay fully self-contained.",
+        "Multi-PC over the clinic LAN without internet: axum + SSE host, X25519 pairing, requests signed over method, path and body hash with clock-skew checks, mandatory AEAD payloads, delta pulls for collections and media, and role checks enforced on the server as well as in the UI.",
+        "Money in integer minor units with USD and SYP in separate ledgers that are never summed together; overpayments are refused and refunds are reversing entries with a required reason, so the books stay auditable.",
+        "Licensing with Ed25519-signed licences, 2-of-3 hardware binding and verifiable device-transfer certificates, issued from a local licence studio (CSRF-guarded server on 127.0.0.1, encrypted vendor key, HMAC-chained audit trail). The update manifest must carry a valid Ed25519 signature or the app ignores it.",
+        "The optional cloud part runs on Vercel functions with Neon Postgres and Vercel Blob: devices prove themselves with a per-device Ed25519 key, clinic pages and case pages are server-rendered with JSON-LD and Markdown twins, and a nightly cron pushes changes to IndexNow for search and AI engines.",
+        "CI gates every change: TypeScript checks, JS/TS, Python and Rust test suites, an SEO and knowledge-base gate, a repo-hygiene check, then Windows NSIS installers with SHA-256 checksums.",
+      ],
+    },
+    ar: {
+      name: "Dentis Suite",
+      tagline: "يُدير عيادة الأسنان كاملةً على حواسيبها، حتى دون إنترنت.",
+      who: "عيادات الأسنان: الطبيب والفريق من حوله، من استقبال ومساعد ومحاسب.",
+      problem:
+        "ما زالت عيادات كثيرة تحفظ المرضى والمواعيد والدفعات في دفاتر أو ملفات متفرقة. الإنترنت غير مضمون، والأسعار تتنقل بين الدولار والليرة السورية، وملفات المرضى خاصة ولا يجوز أن تغادر العيادة دون إذن الطبيب.",
+      built:
+        "برنامج على Windows يجمع العيادة كلها: ملف المريض مع مخطط أسنان تفاعلي وصور الأشعة، والمواعيد، وخطط العلاج، وقسم اختياري لتقويم الأسنان، وحسابات بالدولار والليرة كلٌّ على حدة. تعمل عدة حواسيب في العيادة معاً عبر شبكة العيادة نفسها، ويرى كل شخص ما تحتاجه وظيفته فقط. البيانات مشفّرة على الجهاز وتُنسخ احتياطياً تلقائياً. وفوق ذلك جزء اختياري على الإنترنت: موقع لكل عيادة، ومعرض حالات قبل وبعد، واستوديو لمنشورات التواصل الاجتماعي. وللبرنامج موقع عام فيه فيديوهات ودليل تنزيل ومساعد يجيب عن الأسئلة.",
+      result:
+        "صدر الإصدار 1.0: مثبّت Windows مع تجربة مجانية 14 يوماً وترخيص يُشترى مرة واحدة دون اشتراك شهري. موقعه العام وقناته على يوتيوب وصفحته على فيسبوك تعمل الآن.",
+      role: "المؤسس والمهندس: المنتج والمعمارية وتطبيق سطح المكتب والخادم السحابي والموقع.",
+      notes: [
+        "العمل دون إنترنت أصل في التصميم: Tauri v2 (Rust) بدل Electron ليبقى خفيفاً على حواسيب العيادات، وكل بيانات العيادة في خزنة SQLite محلية (rusqlite وWAL) خلف واجهة provider، فلا تعرف الشاشات إن كانت البيانات من القرص المحلي أو من الجهاز المضيف على الشبكة.",
+        "تشفير البيانات في السكون بـ AES-256-GCM بمفتاح عشوائي يحميه Windows DPAPI، مستقل عن الترخيص. الصور وملفات PDF تنتقل إلى مخزن وسائط بعنوان المحتوى وتُحمَّل عند الطلب عبر ذاكرة LRU بحجم 80 MiB، بينما تبقى النسخ الاحتياطية المشفّرة مكتفية بذاتها، بتدوير GFS: 7 يومية و4 أسبوعية و3 شهرية.",
+        "عدة حواسيب على شبكة العيادة دون إنترنت: مضيف axum مع SSE، وإقران X25519، وطلبات موقّعة على الطريقة والمسار وبصمة الجسم مع فحص انحراف الساعة، وتشفير AEAD إلزامي للحمولة، وسحب تفاضلي للبيانات والوسائط، وصلاحيات تُفرض على الخادم كما في الواجهة.",
+        "المال بوحدات صحيحة، والدولار والليرة في دفترين منفصلين لا يُجمعان أبداً؛ الدفع الزائد مرفوض، والاسترجاع قيد عكسي بسبب إلزامي، فتبقى الحسابات قابلة للتدقيق.",
+        "ترخيص بتواقيع Ed25519، وربط بالعتاد بقاعدة 2 من 3، وشهادات نقل جهاز قابلة للتحقق، تصدر من استوديو تراخيص محلي: خادم على localhost محمي من CSRF، ومفتاح بائع مشفّر، وسجل تدقيق مترابط بـ HMAC. وبيان التحديثات يُهمَل ما لم يحمل توقيع Ed25519 صحيحاً.",
+        "الجزء السحابي الاختياري يعمل على دوال Vercel مع Neon Postgres وVercel Blob: يثبت كل جهاز هويته بمفتاح Ed25519 خاص به، وصفحات العيادات والحالات تُولَّد على الخادم مع JSON-LD ونسخ Markdown توأم، ومهمة cron ليلية ترسل التغييرات إلى IndexNow لمحركات البحث والذكاء الاصطناعي.",
+        "كل تغيير يمر عبر CI: فحص TypeScript، واختبارات JS/TS وPython وRust، وبوابة SEO وقاعدة المعرفة، وفحص نظافة المستودع، ثم بناء مثبّتات Windows NSIS مع بصمات SHA-256.",
+      ],
+    },
+  },
+
   musafer: {
     en: {
       name: "Musafer",
