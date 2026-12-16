@@ -48,6 +48,7 @@ export const projectMeta = [
       "Automated checks and tests on every change before the Windows installer is built"
     ],
     "cover": `${ASSETS}cockpit.webp`,
+    "ogImage": `${ASSETS}og.png`,
     "galleryLayout": "wide",
     "gallery": [
       { "src": `${ASSETS}cockpit.webp`, "en": "Doctor's daily cockpit", "ar": "مقصورة الطبيب اليومية" },

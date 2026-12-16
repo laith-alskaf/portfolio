@@ -3,6 +3,7 @@ import { getNeighbours, getProject, kindKey } from "../content/projects.js";
 import { formatPeriod } from "../lib/format.js";
 import { HOME_HREF, projectHref } from "../lib/router.js";
 import Cover from "./Cover.jsx";
+import { cld } from "../lib/img.js";
 import { ArrowIcon, BackIcon, ChannelIcon, CodeIcon, ExternalIcon, GlobeIcon, PlayIcon, ShareIcon } from "./Icons.jsx";
 
 function Story({ label, children }) {
@@ -163,9 +164,9 @@ export default function ProjectPage({ slug }) {
             <ul className={wide ? "gallery-grid" : "gallery-row"}>
               {gallery.map((shot, i) => (
                 <li key={shot.src}>
-                  <a href={shot.src} target="_blank" rel="noopener noreferrer">
+                  <a href={cld(shot.src, 2400)} target="_blank" rel="noopener noreferrer">
                     <img
-                      src={shot.src}
+                      src={cld(shot.src, wide ? 1600 : 900)}
                       alt={shot.caption || `${text.name} — ${i + 1}`}
                       loading="lazy"
                       decoding="async"

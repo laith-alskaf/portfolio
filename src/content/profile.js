@@ -158,6 +158,17 @@ const modeLabels = {
 
 export const journey = [
   {
+    id: "dentis-suite",
+    org: "Dentis Suite",
+    role: { en: "Founder & Engineer", ar: "مؤسس ومهندس" },
+    start: "2026-11",
+    end: null,
+    text: {
+      en: "Designed and built Dentis Suite end to end: an offline-first Windows system for dental clinics, its optional online add-on and its public website, from the first idea to a released version 1.0.",
+      ar: "صمّمتُ وبنيتُ Dentis Suite من الألف إلى الياء: نظام Windows لعيادات الأسنان يعمل دون إنترنت، وإضافته الاختيارية على الإنترنت، وموقعه العام، من الفكرة الأولى حتى صدور الإصدار 1.0.",
+    },
+  },
+  {
     id: "atmta",
     org: "ATMTA Technological Solutions",
     role: { en: "Software Engineer", ar: "مهندس برمجيات" },
