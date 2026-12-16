@@ -1,6 +1,6 @@
 # Laith Alskaf
 
-> Software engineer in Damascus, Syria. Builds mobile apps (Flutter), business systems and AI tools, from first idea to live product. Works in English and Arabic.
+> Software engineer in Damascus, Syria. Builds mobile apps (Flutter), desktop and business systems, and AI tools, from first idea to live product. Works in English and Arabic.
 
 ## Contact
 - Email: laithalskaf@gmail.com
