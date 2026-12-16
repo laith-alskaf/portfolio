@@ -11,6 +11,55 @@
 //   notes          — engineer view: real decisions and hard parts
 
 export const projectText = {
+  "dentis-suite": {
+    en: {
+      name: "Dentis Suite",
+      tagline: "Runs a whole dental clinic on its own computers, even with no internet.",
+      who: "Dental clinics: the doctor and the team around them — reception, assistant and accountant.",
+      problem:
+        "Many clinics still keep patients, appointments and payments in notebooks or scattered files. Internet is unreliable, prices move between dollars and Syrian pounds, and patient records are private and must never leave the clinic without the doctor's say.",
+      built:
+        "A Windows program that holds the whole clinic: patient files with an interactive tooth chart and X-rays, appointments, treatment plans, an optional orthodontics section, and accounts in dollars and pounds kept apart. Several computers in the clinic work together over the clinic's own network, each person seeing only what their job needs. Data stays protected on the clinic's computers and is backed up automatically. An optional online add-on gives each clinic its own website, a before/after cases gallery and a studio for social media posts. The product also has a public website with demo videos, a simple download guide and a smart assistant that answers visitors' questions instantly, any time.",
+      result:
+        "Version 1.0 is out: a Windows installer with a 14-day free trial and a one-time licence, no monthly fee. Its website, YouTube channel and Facebook page are live.",
+      role: "Founder and engineer: product, architecture, the desktop app, the cloud backend and the website.",
+      notes: [
+        "Offline-first by design: a light Tauri (Rust) desktop app so it runs well on ordinary clinic PCs, with all clinic data kept on the clinic's own machines rather than on a server.",
+        "A data layer the screens don't depend on: the same screens work on the main PC or on any other PC in the clinic, without knowing where the data comes from.",
+        "Privacy by default: patient data is encrypted on disk, backups are encrypted and rotated automatically, and sensitive actions leave an audit trail.",
+        "Roles are enforced where the data lives, not only hidden in the interface, so a reception PC never receives clinical or financial data it shouldn't see.",
+        "Money in two currencies kept in separate ledgers that are never mixed; refunds are reversing entries with a reason, so the books always stay auditable.",
+        "Licences and app updates are digitally signed, so the app only accepts what was really issued for it.",
+        "The optional cloud part is serverless with PostgreSQL. Clinic pages and case pages are server-rendered with structured data and Markdown copies, so search engines and AI assistants can read them.",
+        "The website assistant answers from a curated knowledge base with no external AI service, and its answers are checked automatically against the product's facts on every build.",
+        "Every change goes through automated checks and test suites before a Windows installer is built.",
+      ],
+    },
+    ar: {
+      name: "Dentis Suite",
+      tagline: "يُدير عيادة الأسنان كاملةً على حواسيبها، حتى دون إنترنت.",
+      who: "عيادات الأسنان: الطبيب والفريق من حوله، من استقبال ومساعد ومحاسب.",
+      problem:
+        "ما زالت عيادات كثيرة تحفظ المرضى والمواعيد والدفعات في دفاتر أو ملفات متفرقة. الإنترنت غير مضمون، والأسعار تتنقل بين الدولار والليرة السورية، وملفات المرضى خاصة ولا يجوز أن تغادر العيادة دون إذن الطبيب.",
+      built:
+        "برنامج على Windows يجمع العيادة كلها: ملف المريض مع مخطط أسنان تفاعلي وصور الأشعة، والمواعيد، وخطط العلاج، وقسم اختياري لتقويم الأسنان، وحسابات بالدولار والليرة كلٌّ على حدة. تعمل عدة حواسيب في العيادة معاً عبر شبكة العيادة نفسها، ويرى كل شخص ما تحتاجه وظيفته فقط. تبقى البيانات محمية على حواسيب العيادة وتُنسخ احتياطياً تلقائياً. وهناك إضافة اختيارية على الإنترنت تمنح كل عيادة موقعها الخاص، ومعرض حالات قبل وبعد، واستوديو لمنشورات التواصل الاجتماعي. وللبرنامج موقع عام فيه فيديوهات تعريفية، ودليل تنزيل بسيط، ومساعد ذكي يجيب عن أسئلة الزوار فوراً وفي أي وقت.",
+      result:
+        "صدر الإصدار 1.0: مثبّت Windows مع تجربة مجانية 14 يوماً وترخيص يُشترى مرة واحدة دون اشتراك شهري. موقعه وقناته على يوتيوب وصفحته على فيسبوك تعمل الآن.",
+      role: "المؤسس والمهندس: المنتج والمعمارية وتطبيق سطح المكتب والخادم السحابي والموقع.",
+      notes: [
+        "العمل دون إنترنت أصل في التصميم: تطبيق سطح مكتب خفيف بـ Tauri (Rust) ليعمل جيداً على حواسيب العيادات العادية، وكل بيانات العيادة تبقى على أجهزتها لا على خادم.",
+        "طبقة بيانات لا تعتمد عليها الشاشات: الشاشات نفسها تعمل على الجهاز الرئيسي أو على أي جهاز آخر في العيادة، دون أن تعرف من أين تأتي البيانات.",
+        "الخصوصية افتراضياً: بيانات المرضى مشفّرة على القرص، والنسخ الاحتياطية مشفّرة وتُدوَّر تلقائياً، والعمليات الحساسة تترك أثراً في سجل التدقيق.",
+        "الصلاحيات تُفرض حيث تعيش البيانات، لا بإخفائها من الواجهة فقط، فلا يصل إلى جهاز الاستقبال أي بيانات سريرية أو مالية لا يحق له رؤيتها.",
+        "المال بعملتين في دفترين منفصلين لا يختلطان أبداً، والاسترجاع قيد عكسي بسبب مكتوب، فتبقى الحسابات قابلة للتدقيق دائماً.",
+        "التراخيص وتحديثات البرنامج موقّعة رقمياً، فلا يقبل البرنامج إلا ما صدر له فعلاً.",
+        "الجزء السحابي الاختياري يعمل بلا خوادم دائمة (serverless) مع PostgreSQL. صفحات العيادات والحالات تُولَّد على الخادم مع بيانات منظّمة ونسخ Markdown، لتقرأها محركات البحث ومساعدات الذكاء الاصطناعي.",
+        "مساعد الموقع يجيب من قاعدة معرفة منتقاة دون أي خدمة ذكاء اصطناعي خارجية، وتُفحص إجاباته آلياً مقابل حقائق المنتج في كل بناء.",
+        "كل تغيير يمر بفحوص واختبارات آلية قبل بناء مثبّت Windows.",
+      ],
+    },
+  },
+
   musafer: {
     en: {
       name: "Musafer",

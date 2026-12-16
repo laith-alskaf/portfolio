@@ -93,7 +93,10 @@ const projectPages = projects.map((p) => {
           url,
           inLanguage: ["en", "ar"],
           author: { "@type": "Person", name: person.name, url: SITE_URL },
-          ...(p.links?.live ? { sameAs: [p.links.live] } : {}),
+          ...(() => {
+            const same = [p.links?.live, p.links?.facebook, p.links?.youtube].filter(Boolean);
+            return same.length ? { sameAs: same } : {};
+          })(),
         },
         {
           "@type": "BreadcrumbList",

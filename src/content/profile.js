@@ -56,7 +56,7 @@ export const offers = [
       en: "Offline-first with Hive/SQLite caches and delta sync (timestamp comparison) against Supabase; local backup and restore.",
       ar: "العمل دون إنترنت أولاً: ذاكرة Hive/SQLite ومزامنة تفاضلية (مقارنة الطوابع الزمنية) مع Supabase، ونسخ احتياطي واستعادة محليان.",
     },
-    proof: ["neighborhood-guide", "radar-almasrouf"],
+    proof: ["dentis-suite", "neighborhood-guide", "radar-almasrouf"],
   },
   {
     id: "backend",

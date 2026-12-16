@@ -65,6 +65,24 @@ export const GlobeIcon = (props) => (
   </svg>
 );
 
+// Social page (generic people icon, no third-party logo).
+export const ShareIcon = (props) => (
+  <svg {...base} className="icon" {...props}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5" />
+    <circle cx="17" cy="9" r="2.4" />
+    <path d="M15.8 14.2c2.4.1 4.1 1.6 4.7 4.3" />
+  </svg>
+);
+
+// Video channel (generic screen with play mark).
+export const ChannelIcon = (props) => (
+  <svg {...base} className="icon" {...props}>
+    <rect x="3" y="5" width="18" height="14" rx="3" />
+    <path d="m10 9 5 3-5 3z" />
+  </svg>
+);
+
 export const SendIcon = (props) => (
   <svg {...base} className="icon" {...props}>
     <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
