@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { usePrefs } from "../lib/prefs.jsx";
+import Lightbox from "./Lightbox.jsx";
 import { getNeighbours, getProject, kindKey } from "../content/projects.js";
 import { formatPeriod } from "../lib/format.js";
-import { HOME_HREF, projectHref } from "../lib/router.js";
+import { homeHref, projectHref } from "../lib/router.js";
 import Cover from "./Cover.jsx";
 import { cld } from "../lib/img.js";
 import { ArrowIcon, BackIcon, ChannelIcon, CodeIcon, ExternalIcon, GlobeIcon, PlayIcon, ShareIcon } from "./Icons.jsx";
@@ -18,13 +20,14 @@ function Story({ label, children }) {
 export default function ProjectPage({ slug }) {
   const { t, lang, pick, isEngineer, setMode } = usePrefs();
   const project = getProject(slug);
+  const [viewing, setViewing] = useState(null);
 
   if (!project) {
     return (
       <section className="section">
         <div className="container narrow">
           <p className="lead">{t("projectMissing")}</p>
-          <a className="btn btn-primary" href={HOME_HREF}>
+          <a className="btn btn-primary" href={homeHref(lang)}>
             <BackIcon /> {t("backHome")}
           </a>
         </div>
@@ -45,7 +48,7 @@ export default function ProjectPage({ slug }) {
   return (
     <article className="section project-page">
       <div className="container">
-        <a className="back-link" href={HOME_HREF}>
+        <a className="back-link" href={homeHref(lang)}>
           <BackIcon /> {t("back")}
         </a>
 
@@ -164,7 +167,16 @@ export default function ProjectPage({ slug }) {
             <ul className={wide ? "gallery-grid" : "gallery-row"}>
               {gallery.map((shot, i) => (
                 <li key={shot.src}>
-                  <a href={cld(shot.src, 2400)} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={cld(shot.src, 2400)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                      e.preventDefault();
+                      setViewing(i);
+                    }}
+                  >
                     <img
                       src={cld(shot.src, wide ? 1600 : 900)}
                       alt={shot.caption || `${text.name} — ${i + 1}`}
@@ -177,12 +189,22 @@ export default function ProjectPage({ slug }) {
                 </li>
               ))}
             </ul>
+            <Lightbox
+              items={gallery.map((shot, i) => ({
+                full: cld(shot.src, 2400),
+                alt: shot.caption || `${text.name} — ${i + 1}`,
+                caption: shot.caption || text.name,
+              }))}
+              index={viewing}
+              onIndex={setViewing}
+              onClose={() => setViewing(null)}
+            />
           </section>
         )}
 
         <nav className="pager" aria-label="Projects">
           {prev ? (
-            <a href={projectHref(prev.id)} className="pager-link">
+            <a href={projectHref(prev.id, lang)} className="pager-link">
               <small>{t("prev")}</small>
               <strong>{pick(prev.text).name}</strong>
             </a>
@@ -190,7 +212,7 @@ export default function ProjectPage({ slug }) {
             <span />
           )}
           {next ? (
-            <a href={projectHref(next.id)} className="pager-link pager-next">
+            <a href={projectHref(next.id, lang)} className="pager-link pager-next">
               <small>{t("next")}</small>
               <strong>{pick(next.text).name}</strong>
             </a>

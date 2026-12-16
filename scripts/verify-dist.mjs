@@ -17,15 +17,18 @@ const bad = (msg) => problems.push(msg);
 const exists = (rel) => fs.access(path.join(dist, rel)).then(() => true, () => false);
 const read = (rel) => fs.readFile(path.join(dist, rel), "utf8");
 
-const pages = [
-  { out: "index.html", url: SITE_URL, label: "home" },
+const LANGS = ["en", "ar"];
+const prefix = (lang) => (lang === "ar" ? "ar/" : "");
+const pages = LANGS.flatMap((lang) => [
+  { out: path.join(prefix(lang), "index.html"), url: `${SITE_URL}${prefix(lang)}`, label: `home:${lang}`, lang, home: true },
   ...projects.map((p) => ({
-    out: path.join("p", p.id, "index.html"),
-    url: `${SITE_URL}p/${encodeURIComponent(p.id)}/`,
-    label: p.id,
-    name: p.text.en.name,
+    out: path.join(prefix(lang), "p", p.id, "index.html"),
+    url: `${SITE_URL}${prefix(lang)}p/${encodeURIComponent(p.id)}/`,
+    label: `${p.id}:${lang}`,
+    name: p.text[lang].name,
+    lang,
   })),
-];
+]);
 
 const titles = new Map();
 for (const page of pages) {
@@ -64,11 +67,18 @@ for (const page of pages) {
 
   if (/href="#\/(p\/)?/.test(html)) bad(`${page.label}: still contains old hash links (#/...)`);
 
-  if (page.label === "home") {
-    const linked = projects.filter((p) => html.includes(`href="${base}p/${encodeURIComponent(p.id)}/"`));
+  const expectHtml = page.lang === "ar" ? '<html lang="ar" dir="rtl"' : '<html lang="en" dir="ltr"';
+  if (!html.includes(expectHtml)) bad(`${page.label}: expected ${expectHtml}`);
+  for (const hl of ["en", "ar", "x-default"]) {
+    if (!html.includes(`hreflang="${hl}"`)) bad(`${page.label}: missing hreflang="${hl}"`);
+  }
+
+  if (page.home) {
+    const pre = `${base}${prefix(page.lang)}p/`;
+    const linked = projects.filter((p) => html.includes(`href="${pre}${encodeURIComponent(p.id)}/"`));
     if (linked.length !== projects.length) {
       const missing = projects.filter((p) => !linked.includes(p)).map((p) => p.id);
-      bad(`home: no crawlable link to project page(s): ${missing.join(", ")}`);
+      bad(`${page.label}: no crawlable link to project page(s): ${missing.join(", ")}`);
     }
   }
 

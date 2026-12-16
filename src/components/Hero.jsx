@@ -6,7 +6,7 @@ import { projectHref } from "../lib/router.js";
 import { ArrowIcon, DownloadIcon, ExternalIcon } from "./Icons.jsx";
 
 export default function Hero({ onNav }) {
-  const { t, isEngineer, setMode, pick } = usePrefs();
+  const { t, lang, isEngineer, setMode, pick } = usePrefs();
   const k = isEngineer ? "Engineer" : "Everyone";
 
   const stats = [
@@ -89,7 +89,7 @@ export default function Hero({ onNav }) {
                     {p.links.store ? t("liveStore") : t("liveWeb")} <ExternalIcon />
                   </span>
                 </a>
-                <a className="live-story" href={projectHref(p.id)}>
+                <a className="live-story" href={projectHref(p.id, lang)}>
                   {t("openCase")}
                 </a>
               </li>

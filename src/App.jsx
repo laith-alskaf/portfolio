@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
 import { PrefsProvider, usePrefs } from "./lib/prefs.jsx";
-import { HOME_HREF, RouteContext, navigate, scrollToSection, useRoute, useRouteState } from "./lib/router.js";
+import { RouteContext, homeHref, navigate, scrollToSection, useRoute, useRouteState } from "./lib/router.js";
+import { getProject } from "./content/projects.js";
+import { pageTitle } from "./content/site.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Work from "./components/Work.jsx";
@@ -12,7 +14,13 @@ import ProjectPage from "./components/ProjectPage.jsx";
 
 function Shell() {
   const route = useRoute();
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
+
+  // Keep the tab title equal to the pre-rendered one, for readers and for crawlers that run JavaScript.
+  useEffect(() => {
+    const project = route.name === "project" ? getProject(route.slug) : null;
+    document.title = pageTitle(lang, project);
+  }, [route.name, route.slug, lang]);
   const homeScroll = useRef(0);
   const pending = useRef(null);
   const wasHome = useRef(true);
@@ -39,13 +47,13 @@ function Shell() {
     (id) => {
       if (route.name !== "home") {
         pending.current = id;
-        navigate(HOME_HREF);
+        navigate(homeHref(lang));
         return;
       }
       if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
       else scrollToSection(id);
     },
-    [route.name]
+    [route.name, lang]
   );
 
   return (
@@ -76,10 +84,10 @@ function Shell() {
 export default function App({ initialPath }) {
   const route = useRouteState(initialPath);
   return (
-    <PrefsProvider>
-      <RouteContext.Provider value={route}>
+    <RouteContext.Provider value={route}>
+      <PrefsProvider>
         <Shell />
-      </RouteContext.Provider>
-    </PrefsProvider>
+      </PrefsProvider>
+    </RouteContext.Provider>
   );
 }

@@ -10,6 +10,7 @@ export default function Footer({ onNav }) {
           © {new Date().getFullYear()} · {t("footerNote")}
         </p>
         <p className="muted small mono">{t("footerStack")}</p>
+        <p className="muted small footer-privacy">{t("footerPrivacy")}</p>
         <p className="footer-links">
           <a href={person.github} target="_blank" rel="noopener noreferrer">
             GitHub
