@@ -4,7 +4,7 @@ import { getProject } from "../content/projects.js";
 import { projectHref } from "../lib/router.js";
 
 export default function Offers() {
-  const { t, pick, isEngineer } = usePrefs();
+  const { t, lang, pick, isEngineer } = usePrefs();
 
   return (
     <>
@@ -32,7 +32,7 @@ export default function Offers() {
                       if (!p) return null;
                       return (
                         <li key={slug}>
-                          <a href={projectHref(slug)}>{pick(p.text).name}</a>
+                          <a href={projectHref(slug, lang)}>{pick(p.text).name}</a>
                         </li>
                       );
                     })}

@@ -1,11 +1,15 @@
 // Build step 3 of 3 (after the client build and the SSR build).
 // Turns the single-page app into real static pages so that search engines AND AI crawlers
-// (which do not run JavaScript) can read it:
+// (which do not run JavaScript) can read it, in both languages:
 //
-//   dist/index.html                 home
-//   dist/p/<project>/index.html     one page per project, with its own title, description and structured data
-//   dist/404.html                   same shell, marked noindex
-//   dist/sitemap.xml, dist/llms.txt generated from the content files, so they never drift
+//   dist/index.html                    home (English)
+//   dist/ar/index.html                 home (Arabic)
+//   dist/p/<project>/index.html        one page per project, English
+//   dist/ar/p/<project>/index.html     one page per project, Arabic
+//   dist/404.html                      same shell, marked noindex
+//   dist/sitemap.xml, dist/llms.txt    generated from the content files, so they never drift
+//
+// Every page carries hreflang links to its other-language twin (+ x-default = English).
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -15,14 +19,17 @@ const root = process.cwd();
 const dist = path.join(root, "dist");
 const load = (rel) => import(pathToFileURL(path.join(root, rel)).href);
 
-const { SITE_URL, SEO } = await load("src/content/site.js");
+const { SITE_URL, SEO, pageTitle } = await load("src/content/site.js");
 const { projects } = await load("src/content/projects.js");
 const { person } = await load("src/content/profile.js");
 const { render } = await load("dist-ssr/entry-server.js");
 const { cld } = await load("src/lib/img.js");
 
+const LANGS = ["en", "ar"];
 const base = new URL(SITE_URL).pathname; // "/portfolio/" on github.io, "/" on a custom domain
-const projectUrl = (slug) => `${SITE_URL}p/${encodeURIComponent(slug)}/`;
+const prefix = (lang) => (lang === "ar" ? "ar/" : "");
+const homeUrl = (lang) => `${SITE_URL}${prefix(lang)}`;
+const projectUrl = (slug, lang = "en") => `${SITE_URL}${prefix(lang)}p/${encodeURIComponent(slug)}/`;
 const template = await fs.readFile(path.join(dist, "index.html"), "utf8");
 
 const esc = (s) =>
@@ -34,41 +41,24 @@ function clip(text, max = 158) {
   const t = String(text).replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
   const cut = t.slice(0, max - 1);
-  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:\s]+$/, "") + "…";
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:،\s]+$/, "") + "…";
 }
 
-const personNode = {
+const personNode = (lang) => ({
   "@type": "Person",
+  "@id": `${SITE_URL}#person`,
   name: person.name,
-  jobTitle: "Software Engineer",
-  description: SEO.summary,
-  url: SITE_URL,
+  alternateName: SEO.siteNameAr,
+  jobTitle: lang === "ar" ? "مهندس برمجيات" : "Software Engineer",
+  description: lang === "ar" ? SEO.ar.summary : SEO.summary,
+  url: homeUrl(lang),
   image: person.photo,
   email: `mailto:${person.email}`,
   sameAs: [person.github, person.linkedin],
   address: { "@type": "PostalAddress", addressLocality: "Damascus", addressCountry: "SY" },
   knowsAbout: SEO.knowsAbout,
   alumniOf: { "@type": "EducationalOrganization", name: "University of Homs" },
-};
-
-// ---- per-page head -------------------------------------------------------------------------
-
-const homePage = {
-  route: base,
-  out: "index.html",
-  title: SEO.homeTitle,
-  description: SEO.homeDescription,
-  ogTitle: SEO.homeOgTitle,
-  ogDescription: SEO.homeOgDescription,
-  url: SITE_URL,
-  ld: {
-    "@context": "https://schema.org",
-    "@graph": [
-      personNode,
-      { "@type": "WebSite", name: SEO.siteName, url: SITE_URL, inLanguage: ["en", "ar"] },
-    ],
-  },
-};
+});
 
 // Social preview per project: its own og image if it has one, else its cover cropped to 1200x630
 // (Cloudinary covers only), else the site-wide image. Local paths become absolute URLs.
@@ -81,53 +71,99 @@ function projectOgImage(p) {
   return SEO.ogImage;
 }
 
-const projectPages = projects.map((p) => {
-  const en = p.text.en;
-  const ar = p.text.ar;
-  const url = projectUrl(p.id);
-  const description = clip(`${en.tagline} ${en.built}`);
+// Live apps and systems are software; everything else stays a generic creative work.
+function workType(p) {
+  if (p.kind === "apps") return { "@type": "SoftwareApplication", applicationCategory: "MobileApplication" };
+  if (p.kind === "systems") return { "@type": "SoftwareApplication", applicationCategory: "BusinessApplication" };
+  if (p.kind === "web") return { "@type": "WebSite" };
+  return { "@type": "CreativeWork" };
+}
+
+// ---- pages -----------------------------------------------------------------------------------
+
+const homePages = LANGS.map((lang) => {
+  const s = lang === "ar" ? SEO.ar : SEO;
   return {
-    route: `${base}p/${encodeURIComponent(p.id)}/`,
-    out: path.join("p", p.id, "index.html"),
-    title: `${en.name} — ${en.tagline.replace(/\.$/, "")} | ${SEO.siteName}`,
-    description,
-    ogTitle: `${en.name} — a project by ${SEO.siteName}`,
-    ogDescription: description,
-    ogImage: projectOgImage(p),
-    url,
+    lang,
+    route: `${base}${prefix(lang)}`,
+    out: path.join(prefix(lang), "index.html"),
+    title: pageTitle(lang, null),
+    description: s.homeDescription,
+    ogTitle: s.homeOgTitle,
+    ogDescription: s.homeOgDescription,
+    url: homeUrl(lang),
+    alternates: { en: homeUrl("en"), ar: homeUrl("ar") },
     ld: {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "CreativeWork",
-          name: en.name,
-          alternateName: ar.name,
-          description: `${en.tagline} ${en.built}`,
-          url,
-          inLanguage: ["en", "ar"],
-          author: { "@type": "Person", name: person.name, url: SITE_URL },
-          ...(() => {
-            const same = [p.links?.live, p.links?.facebook, p.links?.youtube].filter(Boolean);
-            return same.length ? { sameAs: same } : {};
-          })(),
-        },
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: SEO.siteName, item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: en.name, item: url },
-          ],
-        },
+        personNode(lang),
+        { "@type": "WebSite", name: SEO.siteName, alternateName: SEO.siteNameAr, url: homeUrl(lang), inLanguage: lang },
       ],
     },
   };
 });
 
+const projectPages = projects.flatMap((p) =>
+  LANGS.map((lang) => {
+    const tx = p.text[lang];
+    const other = p.text[lang === "ar" ? "en" : "ar"];
+    const url = projectUrl(p.id, lang);
+    const description = clip(`${tx.tagline} ${tx.built}`);
+    const site = lang === "ar" ? SEO.siteNameAr : SEO.siteName;
+    const same = [p.links?.live, p.links?.facebook, p.links?.youtube].filter(Boolean);
+    return {
+      lang,
+      slug: p.id,
+      name: tx.name,
+      route: `${base}${prefix(lang)}p/${encodeURIComponent(p.id)}/`,
+      out: path.join(prefix(lang), "p", p.id, "index.html"),
+      title: pageTitle(lang, p),
+      description,
+      ogTitle: lang === "ar" ? `${tx.name} — مشروع من ${site}` : `${tx.name} — a project by ${site}`,
+      ogDescription: description,
+      ogImage: projectOgImage(p),
+      url,
+      alternates: { en: projectUrl(p.id, "en"), ar: projectUrl(p.id, "ar") },
+      ld: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            ...workType(p),
+            name: tx.name,
+            alternateName: other.name !== tx.name ? other.name : undefined,
+            description: `${tx.tagline} ${tx.built}`,
+            url,
+            inLanguage: lang,
+            image: projectOgImage(p),
+            author: { "@id": `${SITE_URL}#person`, "@type": "Person", name: person.name, url: SITE_URL },
+            ...(same.length ? { sameAs: same } : {}),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: site, item: homeUrl(lang) },
+              { "@type": "ListItem", position: 2, name: tx.name, item: url },
+            ],
+          },
+        ],
+      },
+    };
+  })
+);
+
 function headBlock(page, { noindex = false } = {}) {
+  const ar = page.lang === "ar";
   const lines = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
     noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${esc(page.url)}" />`,
+    ...(noindex
+      ? []
+      : [
+          `<link rel="alternate" hreflang="en" href="${esc(page.alternates.en)}" />`,
+          `<link rel="alternate" hreflang="ar" href="${esc(page.alternates.ar)}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${esc(page.alternates.en)}" />`,
+        ]),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SEO.siteName)}" />`,
     `<meta property="og:title" content="${esc(page.ogTitle)}" />`,
@@ -136,8 +172,8 @@ function headBlock(page, { noindex = false } = {}) {
     `<meta property="og:image" content="${esc(page.ogImage || SEO.ogImage)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:locale" content="en_US" />`,
-    `<meta property="og:locale:alternate" content="ar_AR" />`,
+    `<meta property="og:locale" content="${ar ? "ar_AR" : "en_US"}" />`,
+    `<meta property="og:locale:alternate" content="${ar ? "en_US" : "ar_AR"}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.ogTitle)}" />`,
     `<meta name="twitter:description" content="${esc(page.ogDescription)}" />`,
@@ -163,6 +199,8 @@ function buildHtml(page, opts) {
   if (!body || !body.includes("<h1")) throw new Error(`Pre-render produced no <h1> for ${page.route}`);
   let html = stripGenericHead(template);
   if (!html.includes('<div id="root"></div>')) throw new Error("Could not find the empty #root in dist/index.html");
+  if (!/<html lang="en" dir="ltr"/.test(html)) throw new Error('Expected <html lang="en" dir="ltr" ...> in index.html');
+  if (page.lang === "ar") html = html.replace('<html lang="en" dir="ltr"', '<html lang="ar" dir="rtl"');
   html = html.replace("</head>", `${headBlock(page, opts)}  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   return html;
@@ -176,25 +214,30 @@ async function write(rel, content) {
 
 // ---- write pages ---------------------------------------------------------------------------
 
-await write(homePage.out, buildHtml(homePage));
-for (const page of projectPages) await write(page.out, buildHtml(page));
-await write("404.html", buildHtml(homePage, { noindex: true }));
+const allPages = [...homePages, ...projectPages];
+for (const page of allPages) await write(page.out, buildHtml(page));
+await write("404.html", buildHtml(homePages[0], { noindex: true }));
 
-// ---- sitemap.xml ---------------------------------------------------------------------------
+// ---- sitemap.xml (with hreflang alternates) ----------------------------------------------------
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [SITE_URL, ...projects.map((p) => projectUrl(p.id))];
+const sitemapEntry = (page) =>
+  `  <url>\n    <loc>${esc(page.url)}</loc>\n    <lastmod>${today}</lastmod>\n` +
+  `    <xhtml:link rel="alternate" hreflang="en" href="${esc(page.alternates.en)}" />\n` +
+  `    <xhtml:link rel="alternate" hreflang="ar" href="${esc(page.alternates.ar)}" />\n` +
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(page.alternates.en)}" />\n  </url>`;
 await write(
   "sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    allPages.map(sitemapEntry).join("\n") +
     `\n</urlset>\n`
 );
 
 // ---- llms.txt (plain-language map of the site for AI assistants) -----------------------------
 
 const llms = [
-  `# ${person.name}`,
+  `# ${person.name} (${SEO.siteNameAr})`,
   ``,
   `> ${SEO.summary}`,
   ``,
@@ -202,16 +245,18 @@ const llms = [
   `- Email: ${person.email}`,
   `- GitHub: ${person.github}`,
   `- LinkedIn: ${person.linkedin}`,
-  `- Site: ${SITE_URL}`,
+  `- Site: ${SITE_URL} (Arabic: ${homeUrl("ar")})`,
   ``,
   `## Projects`,
   ...projects.map((p) => {
     const { en, ar } = p.text;
     const live = p.links?.live ? ` Live: ${p.links.live}` : "";
-    return `- [${en.name} / ${ar.name}](${projectUrl(p.id)}): ${en.tagline}${live}`;
+    return `- [${en.name} / ${ar.name}](${projectUrl(p.id)}): ${en.tagline}${live} (Arabic: ${projectUrl(p.id, "ar")})`;
   }),
   ``,
 ].join("\n");
 await write("llms.txt", llms);
 
-console.log(`prerender: wrote ${1 + projectPages.length} pages + 404.html, sitemap.xml, llms.txt (${urls.length} urls)`);
+console.log(
+  `prerender: wrote ${allPages.length} pages (${homePages.length} home + ${projectPages.length} project, EN + AR) + 404.html, sitemap.xml, llms.txt`
+);

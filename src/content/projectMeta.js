@@ -47,7 +47,7 @@ export const projectMeta = [
       "Arabic-first, right-to-left interface",
       "Automated checks and tests on every change before the Windows installer is built"
     ],
-    "cover": `${ASSETS}cockpit.webp`,
+    "cover": `${ASSETS}cover.webp`,
     "ogImage": `${ASSETS}og.png`,
     "galleryLayout": "wide",
     "gallery": [

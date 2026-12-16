@@ -5,11 +5,11 @@ import Cover from "./Cover.jsx";
 import { ArrowIcon } from "./Icons.jsx";
 
 export default function ProjectCard({ project }) {
-  const { t, pick, isEngineer } = usePrefs();
+  const { t, lang, pick, isEngineer } = usePrefs();
   const text = pick(project.text);
 
   return (
-    <a className="card" href={projectHref(project.id)}>
+    <a className="card" href={projectHref(project.id, lang)}>
       <Cover project={project} />
       <div className="card-body">
         <div className="card-meta">

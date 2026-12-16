@@ -29,7 +29,8 @@ Content rule: **only facts that exist.** No invented metrics. Where a number app
 - **17 case files**, filterable, each with its own page and screenshots
 - A **"Open it yourself"** strip linking to every project that has a public page
 - A **contact composer**: pick why you're writing and a polite first message is drafted; send it by WhatsApp or email, edit it first if you like
-- Hash routing (`#/p/musafer`), so shared links and refreshes never 404 on GitHub Pages
+- Real URLs per language, each pre-rendered to static HTML with `hreflang`: `/p/<id>/` in English, `/ar/p/<id>/` in Arabic. The language switch moves between the two, and old `#/p/<id>` links still redirect
+- Screens open in a keyboard-friendly viewer (native `<dialog>`); Cloudinary images are resized and compressed automatically (`src/lib/img.js`)
 - Accessible by default: semantic landmarks, skip link, visible focus, `prefers-reduced-motion`, print styles
 - No UI framework and no animation library: **React + Vite + one CSS file**
 
@@ -43,7 +44,8 @@ src/
   styles.css               # the whole design system (tokens → components)
   lib/
     prefs.jsx              # language + reading-mode context (persisted)
-    router.js              # tiny hash router
+    router.js              # tiny path router (language prefix /ar/)
+    img.js                 # Cloudinary size/format helper
     format.js              # dates (Latin digits in Arabic too), WhatsApp/mail links
   content/
     ui.js                  # interface strings, EN + AR

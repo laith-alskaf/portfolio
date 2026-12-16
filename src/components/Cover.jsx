@@ -1,11 +1,11 @@
 import { usePrefs } from "../lib/prefs.jsx";
+import { kindKey } from "../content/projects.js";
 import { cld, cldSrcSet } from "../lib/img.js";
 
 // A project's cover: the real screenshot when there is one, otherwise a typographic cover built from its name.
 export default function Cover({ project, size = "card" }) {
-  const { pick } = usePrefs();
+  const { pick, t } = usePrefs();
   const name = pick(project.text).name || project.id;
-  const initial = Array.from(name.trim())[0] || "•";
 
   if (project.cover) {
     return (
@@ -23,7 +23,10 @@ export default function Cover({ project, size = "card" }) {
   }
   return (
     <div className={`cover cover--${size} cover--art cover--${project.kind}`} aria-hidden="true">
-      <span className="cover-initial">{initial}</span>
+      <span className="cover-art-inner">
+        <span className="cover-kind">{t(kindKey[project.kind])}</span>
+        <span className="cover-name">{name}</span>
+      </span>
     </div>
   );
 }
