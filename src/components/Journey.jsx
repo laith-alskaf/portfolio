@@ -45,7 +45,7 @@ export default function Journey() {
               <ul className="certs">
                 {certificates.map((c) => (
                   <li key={c.id}>
-                    <a href={c.image} target="_blank" rel="noopener noreferrer" className="cert">
+                    <a href={c.url || c.image} target="_blank" rel="noopener noreferrer" className="cert">
                       <img src={cld(c.image, 240)} alt="" loading="lazy" decoding="async" />
                       <span>
                         <strong>{pick(c.title)}</strong>
