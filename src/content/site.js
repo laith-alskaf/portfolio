@@ -16,6 +16,6 @@ export const SEO = {
     "Mobile apps, business systems and AI tools, from first idea to live product. Plain language for everyone, technical depth for engineers.",
   ogImage: `${SITE_URL}og.png`,
   summary:
-    "Software engineer in Damascus, Syria. Builds mobile apps (Flutter), business systems and AI tools, from first idea to live product. Works in English and Arabic.",
-  knowsAbout: ["Flutter", "Dart", "Node.js", "TypeScript", "Clean Architecture", "Firebase", "Supabase", "REST APIs"],
+    "Software engineer in Damascus, Syria. Builds mobile apps (Flutter), desktop and business systems, and AI tools, from first idea to live product. Works in English and Arabic.",
+  knowsAbout: ["Flutter", "Dart", "React", "Tauri", "Rust", "Node.js", "TypeScript", "SQLite", "Clean Architecture", "Firebase", "Supabase", "REST APIs"],
 };

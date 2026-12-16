@@ -25,10 +25,10 @@ export const ui = {
     heroTitleEveryone: "I turn ideas into apps and systems people actually use.",
     heroSubEveryone:
       "Mobile apps, business systems and AI tools — from the first sketch to a live product. Every project below is explained in plain words.",
-    heroKickerEngineer: "Cross-platform & backend engineer · Damascus",
-    heroTitleEngineer: "Flutter, Clean Architecture, offline-first, shipped.",
+    heroKickerEngineer: "Mobile, desktop & backend engineer · Damascus",
+    heroTitleEngineer: "Flutter, React & Rust. Offline-first, shipped.",
     heroSubEngineer:
-      "Production apps for transport, community and AI — BLoC, Supabase, Node/TypeScript, CI/CD to a VPS. Each project comes with its decisions and trade-offs.",
+      "Production apps and systems for clinics, transport, community and AI: Flutter with BLoC, desktop apps with Tauri and React, Supabase, Node/TypeScript and CI/CD. Each project comes with its decisions and trade-offs.",
     heroNoteEveryone:
       "You're reading the plain-language version. Are you an engineer? Switch to see the architecture, stack and trade-offs.",
     heroNoteEngineer:
@@ -158,10 +158,10 @@ export const ui = {
     heroTitleEveryone: "أحوّل الأفكار إلى تطبيقات وأنظمة يستخدمها الناس فعلاً.",
     heroSubEveryone:
       "تطبيقات جوال وأنظمة أعمال وأدوات ذكاء اصطناعي، من أول فكرة حتى منتج يعمل. وكل مشروع أدناه مشروح بكلمات بسيطة.",
-    heroKickerEngineer: "مهندس تطبيقات متعددة المنصات وأنظمة خلفية · دمشق",
-    heroTitleEngineer: "Flutter وClean Architecture وعمل دون إنترنت، وكله في الإنتاج.",
+    heroKickerEngineer: "مهندس تطبيقات جوال وسطح مكتب وأنظمة خلفية · دمشق",
+    heroTitleEngineer: "Flutter وReact وRust، وعمل دون إنترنت، وكله في الإنتاج.",
     heroSubEngineer:
-      "منتجات حقيقية في النقل والمجتمع والذكاء الاصطناعي: BLoC وSupabase وNode/TypeScript وCI/CD إلى VPS. ولكل مشروع قراراته وموازناته.",
+      "منتجات وأنظمة حقيقية للعيادات والنقل والمجتمع والذكاء الاصطناعي: Flutter مع BLoC، وتطبيقات سطح مكتب بـ Tauri وReact، وSupabase وNode/TypeScript وCI/CD. ولكل مشروع قراراته وموازناته.",
     heroNoteEveryone:
       "تقرأ الآن النسخة المبسّطة. هل أنت مهندس؟ بدّل الوضع لترى المعمارية والتقنيات والموازنات.",
     heroNoteEngineer:

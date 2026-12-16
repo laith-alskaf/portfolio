@@ -19,6 +19,7 @@ const { SITE_URL, SEO } = await load("src/content/site.js");
 const { projects } = await load("src/content/projects.js");
 const { person } = await load("src/content/profile.js");
 const { render } = await load("dist-ssr/entry-server.js");
+const { cld } = await load("src/lib/img.js");
 
 const base = new URL(SITE_URL).pathname; // "/portfolio/" on github.io, "/" on a custom domain
 const projectUrl = (slug) => `${SITE_URL}p/${encodeURIComponent(slug)}/`;
@@ -69,6 +70,17 @@ const homePage = {
   },
 };
 
+// Social preview per project: its own og image if it has one, else its cover cropped to 1200x630
+// (Cloudinary covers only), else the site-wide image. Local paths become absolute URLs.
+const siteOrigin = new URL(SITE_URL).origin;
+function projectOgImage(p) {
+  const abs = (u) => (u.startsWith("/") ? siteOrigin + u : u);
+  if (p.ogImage) return abs(p.ogImage);
+  const cropped = p.cover ? cld(p.cover, 1200, "") : null;
+  if (cropped && cropped !== p.cover) return cropped.replace("c_limit,w_1200", "c_fill,g_auto,w_1200,h_630").replace("f_auto", "f_jpg");
+  return SEO.ogImage;
+}
+
 const projectPages = projects.map((p) => {
   const en = p.text.en;
   const ar = p.text.ar;
@@ -81,6 +93,7 @@ const projectPages = projects.map((p) => {
     description,
     ogTitle: `${en.name} — a project by ${SEO.siteName}`,
     ogDescription: description,
+    ogImage: projectOgImage(p),
     url,
     ld: {
       "@context": "https://schema.org",
@@ -120,7 +133,7 @@ function headBlock(page, { noindex = false } = {}) {
     `<meta property="og:title" content="${esc(page.ogTitle)}" />`,
     `<meta property="og:description" content="${esc(page.ogDescription)}" />`,
     `<meta property="og:url" content="${esc(page.url)}" />`,
-    `<meta property="og:image" content="${esc(SEO.ogImage)}" />`,
+    `<meta property="og:image" content="${esc(page.ogImage || SEO.ogImage)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:locale" content="en_US" />`,
@@ -128,7 +141,7 @@ function headBlock(page, { noindex = false } = {}) {
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.ogTitle)}" />`,
     `<meta name="twitter:description" content="${esc(page.ogDescription)}" />`,
-    `<meta name="twitter:image" content="${esc(SEO.ogImage)}" />`,
+    `<meta name="twitter:image" content="${esc(page.ogImage || SEO.ogImage)}" />`,
     jsonLd(page.ld),
   ];
   return lines.map((l) => `    ${l}`).join("\n") + "\n";

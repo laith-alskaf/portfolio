@@ -2,6 +2,7 @@ import { usePrefs } from "../lib/prefs.jsx";
 import { certificates, education, journey } from "../content/profile.js";
 import { formatPeriod } from "../lib/format.js";
 import { ExternalIcon } from "./Icons.jsx";
+import { cld } from "../lib/img.js";
 
 export default function Journey() {
   const { t, lang, pick } = usePrefs();
@@ -21,7 +22,7 @@ export default function Journey() {
               <li key={j.id} className="tl-item">
                 <div className="tl-when mono">
                   {formatPeriod(j.start, j.end, lang, t("nowTag"))}
-                  <span className="tl-mode">{pick(j.mode)}</span>
+                  {j.mode && <span className="tl-mode">{pick(j.mode)}</span>}
                 </div>
                 <h3 className="h4">
                   {pick(j.role)} <span className="tl-org">· {j.org}</span>
@@ -45,7 +46,7 @@ export default function Journey() {
                 {certificates.map((c) => (
                   <li key={c.id}>
                     <a href={c.image} target="_blank" rel="noopener noreferrer" className="cert">
-                      <img src={c.image} alt="" loading="lazy" decoding="async" />
+                      <img src={cld(c.image, 240)} alt="" loading="lazy" decoding="async" />
                       <span>
                         <strong>{pick(c.title)}</strong>
                         <small>
