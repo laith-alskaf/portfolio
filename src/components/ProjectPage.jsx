@@ -3,7 +3,7 @@ import { getNeighbours, getProject, kindKey } from "../content/projects.js";
 import { formatPeriod } from "../lib/format.js";
 import { HOME_HREF, projectHref } from "../lib/router.js";
 import Cover from "./Cover.jsx";
-import { ArrowIcon, BackIcon, CodeIcon, ExternalIcon, GlobeIcon, PlayIcon } from "./Icons.jsx";
+import { ArrowIcon, BackIcon, ChannelIcon, CodeIcon, ExternalIcon, GlobeIcon, PlayIcon, ShareIcon } from "./Icons.jsx";
 
 function Story({ label, children }) {
   return (
@@ -36,6 +36,10 @@ export default function ProjectPage({ slug }) {
   const period = formatPeriod(project.start, project.end, lang, t("presentTag"));
   const team = project.team > 1 ? `${t("teamTag")} ${project.team}` : t("soloTag");
   const links = project.links;
+  // Gallery items are plain URLs, or { src, en, ar } when a screen has a caption.
+  const gallery = project.gallery.map((g) => (typeof g === "string" ? { src: g } : { src: g.src, caption: pick(g) }));
+  // "wide" = landscape desktop screenshots, shown as a large two-column grid instead of the phone strip.
+  const wide = project.galleryLayout === "wide";
 
   return (
     <article className="section project-page">
@@ -64,6 +68,16 @@ export default function ProjectPage({ slug }) {
               {links.demo && (
                 <a className="btn btn-ghost" href={links.demo} target="_blank" rel="noopener noreferrer">
                   <PlayIcon /> {t("linkDemo")}
+                </a>
+              )}
+              {links.facebook && (
+                <a className="btn btn-ghost" href={links.facebook} target="_blank" rel="noopener noreferrer">
+                  <ShareIcon /> {t("linkFacebook")}
+                </a>
+              )}
+              {links.youtube && (
+                <a className="btn btn-ghost" href={links.youtube} target="_blank" rel="noopener noreferrer">
+                  <ChannelIcon /> {t("linkYoutube")}
                 </a>
               )}
               {links.github && (
@@ -146,12 +160,19 @@ export default function ProjectPage({ slug }) {
             <h2 id="gallery-title" className="h4">
               {t("secGallery")}
             </h2>
-            <ul className="gallery-row">
-              {project.gallery.map((src, i) => (
-                <li key={src}>
-                  <a href={src} target="_blank" rel="noopener noreferrer">
-                    <img src={src} alt={`${text.name} — ${i + 1}`} loading="lazy" decoding="async" />
+            <ul className={wide ? "gallery-grid" : "gallery-row"}>
+              {gallery.map((shot, i) => (
+                <li key={shot.src}>
+                  <a href={shot.src} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={shot.src}
+                      alt={shot.caption || `${text.name} — ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      {...(wide ? { width: 1600, height: 1000 } : {})}
+                    />
                   </a>
+                  {shot.caption && <p className="gallery-caption">{shot.caption}</p>}
                 </li>
               ))}
             </ul>
