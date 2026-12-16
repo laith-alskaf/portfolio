@@ -1,5 +1,6 @@
 // Everything about the person: contact, offers, process, journey, education, contact intents.
 // Bilingual objects use { en, ar }. Facts come from the original portfolio data.
+import { SITE_URL } from "./site.js";
 
 export const person = {
   name: "Laith Alskaf",
@@ -240,6 +241,16 @@ export const education = {
 };
 
 export const certificates = [
+  {
+    id: "coursera-google-antigravity",
+    title: {
+      en: "Mastering Google Antigravity: From Setup to Real Projects",
+      ar: "إتقان Google Antigravity: من الإعداد إلى مشاريع حقيقية",
+    },
+    issuer: "Coursera · SkillsBooster Academy",
+    year: "2026",
+    image: `${new URL(SITE_URL).pathname}certificates/coursera-google-antigravity.webp`,
+  },
   {
     id: "internship-pakistan",
     title: { en: "Flutter Mobile Development", ar: "تطوير تطبيقات الجوال بـ Flutter" },
