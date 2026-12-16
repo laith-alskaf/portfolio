@@ -1,4 +1,4 @@
-# Laith Alskaf
+# Laith Alskaf (ليث السكاف)
 
 > Software engineer in Damascus, Syria. Builds mobile apps (Flutter), desktop and business systems, and AI tools, from first idea to live product. Works in English and Arabic.
 
@@ -6,23 +6,23 @@
 - Email: laithalskaf@gmail.com
 - GitHub: https://github.com/laith-alskaf
 - LinkedIn: https://www.linkedin.com/in/laith-alskaf-10a4b4339
-- Site: https://laith-alskaf.github.io/portfolio/
+- Site: https://laith-alskaf.github.io/portfolio/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/)
 
 ## Projects
-- [Dentis Suite / Dentis Suite](https://laith-alskaf.github.io/portfolio/p/dentis-suite/): Runs a whole dental clinic on its own computers, even with no internet. Live: https://dentis-suite.vercel.app/
-- [Musafer / مسافر](https://laith-alskaf.github.io/portfolio/p/musafer/): Book an intercity bus seat from your phone. Live: https://www.musafer.app/
-- [Masar / مسار](https://laith-alskaf.github.io/portfolio/p/masar/): One control room for a bus company. Live: https://atmta.sy/products/masar
-- [Neighborhood Guide / دليل الضاحية](https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/): A pocket guide to everything in the neighbourhood — even without internet. Live: https://aldahiya.vercel.app/
-- [ReviewIQ / ReviewIQ](https://laith-alskaf.github.io/portfolio/p/reviewiq/): Reads your customers' reviews so you don't have to. Live: https://reputation-guardianapp.vercel.app/index.html
-- [Radar Al-Masrouf / رادار المصروف](https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/): A private family-budget app that works fully offline.
-- [ATMTA Website / موقع ATMTA](https://laith-alskaf.github.io/portfolio/p/atmta-website/): The official bilingual website of a transport-technology company. Live: https://atmta.sy/
-- [Training Center Bot / بوت إدارة مركز تدريب](https://laith-alskaf.github.io/portfolio/p/training-center-bot/): A training center managed entirely from Telegram.
-- [Purchase Management System / نظام إدارة المشتريات](https://laith-alskaf.github.io/portfolio/p/purchase-management/): Purchase approvals that follow the company's chain of command.
-- [Team Management App / تطبيق إدارة الفريق](https://laith-alskaf.github.io/portfolio/p/team-management/): A team's tasks and chat in one app, on Windows and Android.
-- [iDBOOK / iDBOOK](https://laith-alskaf.github.io/portfolio/p/idbook/): A marketplace app on Google Play, with a live feed of ads, polls and posts.
-- [iDBOOK Agent / iDBOOK للوكلاء](https://laith-alskaf.github.io/portfolio/p/idbook-agent/): Activate a customer's plan by scanning a QR code.
-- [Car Service App / تطبيق خدمات السيارات](https://laith-alskaf.github.io/portfolio/p/car-service/): Book a parking spot or find a car-service center.
-- [Food Ordering App / تطبيق طلب الطعام](https://laith-alskaf.github.io/portfolio/p/food-ordering/): Order from nearby restaurants and follow your order live.
-- [Darrebni National / درّبني الوطني](https://laith-alskaf.github.io/portfolio/p/darrebni-national/): One place for Syrian students to prepare for the national exam.
-- [BetterMe / BetterMe](https://laith-alskaf.github.io/portfolio/p/betterme/): A friendly health app with an AI assistant.
-- [E-Commerce API / واجهة برمجة لمتجر إلكتروني](https://laith-alskaf.github.io/portfolio/p/ecommerce-api/): The engine behind an online shop. Live: https://ecommerce-backend-clean-architecture.vercel.app/api-docs/
+- [Dentis Suite / Dentis Suite](https://laith-alskaf.github.io/portfolio/p/dentis-suite/): Runs a whole dental clinic on its own computers, even with no internet. Live: https://dentis-suite.vercel.app/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/dentis-suite/)
+- [Musafer / مسافر](https://laith-alskaf.github.io/portfolio/p/musafer/): Book an intercity bus seat from your phone. Live: https://www.musafer.app/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/musafer/)
+- [Masar / مسار](https://laith-alskaf.github.io/portfolio/p/masar/): One control room for a bus company. Live: https://atmta.sy/products/masar (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/masar/)
+- [Neighborhood Guide / دليل الضاحية](https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/): A pocket guide to everything in the neighbourhood — even without internet. Live: https://aldahiya.vercel.app/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/neighborhood-guide/)
+- [ReviewIQ / ReviewIQ](https://laith-alskaf.github.io/portfolio/p/reviewiq/): Reads your customers' reviews so you don't have to. Live: https://reputation-guardianapp.vercel.app/index.html (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/reviewiq/)
+- [Radar Al-Masrouf / رادار المصروف](https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/): A private family-budget app that works fully offline. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/radar-almasrouf/)
+- [ATMTA Website / موقع ATMTA](https://laith-alskaf.github.io/portfolio/p/atmta-website/): The official bilingual website of a transport-technology company. Live: https://atmta.sy/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/atmta-website/)
+- [Training Center Bot / بوت إدارة مركز تدريب](https://laith-alskaf.github.io/portfolio/p/training-center-bot/): A training center managed entirely from Telegram. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/training-center-bot/)
+- [Purchase Management System / نظام إدارة المشتريات](https://laith-alskaf.github.io/portfolio/p/purchase-management/): Purchase approvals that follow the company's chain of command. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/purchase-management/)
+- [Team Management App / تطبيق إدارة الفريق](https://laith-alskaf.github.io/portfolio/p/team-management/): A team's tasks and chat in one app, on Windows and Android. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/team-management/)
+- [iDBOOK / iDBOOK](https://laith-alskaf.github.io/portfolio/p/idbook/): A marketplace app on Google Play, with a live feed of ads, polls and posts. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/idbook/)
+- [iDBOOK Agent / iDBOOK للوكلاء](https://laith-alskaf.github.io/portfolio/p/idbook-agent/): Activate a customer's plan by scanning a QR code. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/idbook-agent/)
+- [Car Service App / تطبيق خدمات السيارات](https://laith-alskaf.github.io/portfolio/p/car-service/): Book a parking spot or find a car-service center. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/car-service/)
+- [Food Ordering App / تطبيق طلب الطعام](https://laith-alskaf.github.io/portfolio/p/food-ordering/): Order from nearby restaurants and follow your order live. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/food-ordering/)
+- [Darrebni National / درّبني الوطني](https://laith-alskaf.github.io/portfolio/p/darrebni-national/): One place for Syrian students to prepare for the national exam. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/darrebni-national/)
+- [BetterMe / BetterMe](https://laith-alskaf.github.io/portfolio/p/betterme/): A friendly health app with an AI assistant. (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/betterme/)
+- [E-Commerce API / واجهة برمجة لمتجر إلكتروني](https://laith-alskaf.github.io/portfolio/p/ecommerce-api/): The engine behind an online shop. Live: https://ecommerce-backend-clean-architecture.vercel.app/api-docs/ (Arabic: https://laith-alskaf.github.io/portfolio/ar/p/ecommerce-api/)

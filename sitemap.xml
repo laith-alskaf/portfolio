@@ -1,21 +1,255 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://laith-alskaf.github.io/portfolio/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/dentis-suite/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/musafer/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/masar/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/reviewiq/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/atmta-website/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/training-center-bot/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/purchase-management/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/team-management/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/idbook/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/idbook-agent/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/car-service/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/food-ordering/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/darrebni-national/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/betterme/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://laith-alskaf.github.io/portfolio/p/ecommerce-api/</loc><lastmod>2026-12-16</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/dentis-suite/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/dentis-suite/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/dentis-suite/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/dentis-suite/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/dentis-suite/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/dentis-suite/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/dentis-suite/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/dentis-suite/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/musafer/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/musafer/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/musafer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/musafer/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/musafer/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/musafer/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/musafer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/musafer/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/masar/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/masar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/masar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/masar/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/masar/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/masar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/masar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/masar/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/neighborhood-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/neighborhood-guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/neighborhood-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/neighborhood-guide/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/reviewiq/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/reviewiq/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/reviewiq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/reviewiq/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/reviewiq/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/reviewiq/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/reviewiq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/reviewiq/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/radar-almasrouf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/radar-almasrouf/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/radar-almasrouf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/radar-almasrouf/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/atmta-website/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/atmta-website/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/atmta-website/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/atmta-website/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/atmta-website/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/atmta-website/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/atmta-website/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/atmta-website/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/training-center-bot/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/training-center-bot/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/training-center-bot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/training-center-bot/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/training-center-bot/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/training-center-bot/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/training-center-bot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/training-center-bot/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/purchase-management/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/purchase-management/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/purchase-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/purchase-management/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/purchase-management/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/purchase-management/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/purchase-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/purchase-management/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/team-management/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/team-management/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/team-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/team-management/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/team-management/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/team-management/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/team-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/team-management/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/idbook/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/idbook/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/idbook/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/idbook/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/idbook/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/idbook/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/idbook/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/idbook/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/idbook-agent/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/idbook-agent/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/idbook-agent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/idbook-agent/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/idbook-agent/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/idbook-agent/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/idbook-agent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/idbook-agent/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/car-service/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/car-service/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/car-service/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/car-service/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/car-service/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/car-service/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/car-service/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/car-service/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/food-ordering/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/food-ordering/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/food-ordering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/food-ordering/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/food-ordering/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/food-ordering/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/food-ordering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/food-ordering/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/darrebni-national/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/darrebni-national/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/darrebni-national/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/darrebni-national/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/darrebni-national/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/darrebni-national/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/darrebni-national/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/darrebni-national/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/betterme/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/betterme/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/betterme/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/betterme/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/betterme/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/betterme/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/betterme/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/betterme/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/p/ecommerce-api/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/ecommerce-api/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/ecommerce-api/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/ecommerce-api/" />
+  </url>
+  <url>
+    <loc>https://laith-alskaf.github.io/portfolio/ar/p/ecommerce-api/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://laith-alskaf.github.io/portfolio/p/ecommerce-api/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://laith-alskaf.github.io/portfolio/ar/p/ecommerce-api/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://laith-alskaf.github.io/portfolio/p/ecommerce-api/" />
+  </url>
 </urlset>
